@@ -7,12 +7,12 @@ A limestone fireplace and chimney for Blender, laid stone by stone like real mas
 - **Laid like a mason would:** every stone is cut to fit its neighbours, joints are staggered, and the corners interlock
 - **No two stones alike:** 228 separate pieces
 - **One smoke stain** runs over stone, mortar, beam and hearth, following the fire
-- **Three detail levels:** for 4K close-ups, normal shots and backgrounds
+- **Three detail levels:** for 4K close-ups, normal shots and backgrounds, built when you need them
 - **CC0:** free for anything, with no credit needed
 
 ## Quick start
 
-Some parts come from other repositories, so those folders have to sit beside this one. This gets everything, at the right versions:
+The parts and materials come from other repositories, so those folders have to sit beside this one. This gets everything, at the right versions:
 
 ```
 git clone https://github.com/StoryUniverseStudio/asset-format
@@ -20,14 +20,7 @@ git clone https://github.com/StoryUniverseStudio/stone-fireplace
 python3 asset-format/asset_tool.py fetch stone-fireplace
 ```
 
-Then append the collection **Stone fireplace** from the file you need:
-
-| File | For | Faces |
-|---|---|---|
-| `Stone fireplace - Hero.blend` | Close-ups | 8,149,440 |
-| `Stone fireplace - Standard.blend` | Normal shots | 234,466 |
-| `Stone fireplace - Background.blend` | Filling a scene | 1,920 |
-| `Stone fireplace.blend` | Changing its size and shape | |
+Then link or append the **Stone fireplace** collection from `Stone fireplace.blend`. It has no scripts inside.
 
 Move or turn it with the empty called **Stone fireplace**. Made and tested in Blender 5.3. Older versions haven't been tested.
 
@@ -39,9 +32,9 @@ Open `Stone fireplace.blend`, select the empty called **Stone fireplace**, and f
 |---|---|
 | Mortar depth | How far the mortar sits behind the face of the stones. 0 is filled flush |
 
-**To change the soot,** set **Smoke** on the Smoke modifier of the pieces, from 0 to 1.
+**To change the soot,** set **Smoke** on the **Fireplace soot** modifier of the pieces, from 0 to 1.
 
-**To change the size or the arrangement,** edit the numbers at the top of `source/stone_fireplace.py` and run the build script, which lays it all again. **SEED** gives a different arrangement.
+**The size and the arrangement are fixed.** The recipe lists where every stone goes. The script that laid them is in version 1.0.0.
 
 It's 1.7 m wide and 50 cm deep, with an opening of 94 × 84 cm, and the hearth comes out another 44 cm. It's 2.75 m tall, so that it goes up through a normal ceiling.
 
@@ -60,21 +53,29 @@ The design is original, based on plain American buildings of about 1800. It isn'
 | Stones | [Limestone block](https://github.com/StoryUniverseStudio/limestone-block), [Limestone](https://github.com/StoryUniverseStudio/limestone) |
 | Mortar | [Lime mortar](https://github.com/StoryUniverseStudio/lime-mortar) |
 | Beam | [Wooden board](https://github.com/StoryUniverseStudio/wooden-board), [Oak wood](https://github.com/StoryUniverseStudio/wood-oak) |
-
-## Getting the big files
-
-`Stone fireplace - Hero.blend` (335 MB) is attached to the [release](https://github.com/StoryUniverseStudio/stone-fireplace/releases), and doesn't come with a clone. Either:
-
-- **Use the tool:** put [Asset format](https://github.com/StoryUniverseStudio/asset-format) beside this folder and run `python3 asset-format/asset_tool.py fetch stone-fireplace`. It downloads the file and checks it.
-- **Or by hand:** download from the release, change the dots in the name back to spaces (`Stone fireplace - Hero.blend`), and put it in this folder.
+| Mortar behind the stones | [Mortar block](https://github.com/StoryUniverseStudio/mortar-block) |
+| Soot | [Fireplace soot](https://github.com/StoryUniverseStudio/fireplace-soot) |
 
 ## Rebuilding it
 
-`python3 asset-format/asset_tool.py fetch stone-fireplace --build` gets everything needed, using [Asset format](https://github.com/StoryUniverseStudio/asset-format). Then, from this folder, run:
+You only need this if you change the design. It's described in one file, `Stone fireplace.json`, which lists the settings, the parts and where each piece goes. There are no scripts here. The shared compiler in [asset-format](https://github.com/StoryUniverseStudio/asset-format) builds the Blender files from it:
 
 ```
-blender -b --factory-startup --python-exit-code 1 -P source/build.py
+python3 asset-format/asset_tool.py fetch stone-fireplace --build
+blender -b --factory-startup --python-exit-code 1 -P asset-format/compile.py -- "stone-fireplace/Stone fireplace.json" --make adjustable
 ```
+
+## Ready-made versions
+
+These are plain meshes that can't be adjusted, for finished scenes. They aren't stored here. Build one with `--make`, such as `--make "Stone fireplace:Standard"`, or leave out `--make` to build everything.
+
+| Level | For | Faces |
+|---|---|---|
+| Hero | Close-ups | 8,149,440 |
+| Standard | Normal shots | 234,466 |
+| Background | Filling a scene | 1,920 |
+
+How recipes work is explained in [RECIPES.md](https://github.com/StoryUniverseStudio/asset-format/blob/v1.5.1/RECIPES.md).
 
 Notes for AI agents are in [AGENTS.md](AGENTS.md). The version and other details are in [asset.json](asset.json), in a [format](https://github.com/StoryUniverseStudio/asset-format) that programs can read.
 
@@ -95,7 +96,7 @@ See [ambientCG's licence page](https://docs.ambientcg.com/license/) for their te
 
 This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https://www.anthropic.com/) (model ID `claude-opus-5-6`) in [Claude Code](https://claude.com/claude-code).
 
-- **What the AI did:** wrote the Blender Python scripts that generate the models and materials, rendered the previews and wrote this readme.
+- **What the AI did:** wrote the recipe, the parts and the program that builds it, rendered the previews and wrote this readme.
 - **What a person did:** directed the work, set the quality target and reviewed the results.
 - **What isn't from this process:** the texture images, which are ambientCG's work, as credited above.
 
@@ -105,4 +106,5 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **2.0.0:** now built from a recipe, `Stone fireplace.json`, instead of its own scripts. The ready-made files are no longer stored here, because the recipe can build them. The old files and scripts are in version 1.0.0. The modifier for the soot is now called Fireplace soot
 - **1.0.0:** first version
