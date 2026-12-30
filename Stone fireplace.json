@@ -13,6 +13,15 @@
       "about": "How far the mortar sits behind the face of the stones. 0 is filled flush"
     }
   ],
+  "uses": {
+    "fireplace-soot": "github:StoryUniverseStudio/fireplace-soot",
+    "lime-mortar": "github:StoryUniverseStudio/lime-mortar",
+    "limestone": "github:StoryUniverseStudio/limestone",
+    "limestone-block": "github:StoryUniverseStudio/limestone-block",
+    "mortar-block": "github:StoryUniverseStudio/mortar-block",
+    "wood-oak": "github:StoryUniverseStudio/wood-oak",
+    "wooden-board": "github:StoryUniverseStudio/wooden-board"
+  },
   "parts": {
     "Mortar block": "mortar-block/Mortar block",
     "Fireplace soot": "fireplace-soot/Fireplace soot",
